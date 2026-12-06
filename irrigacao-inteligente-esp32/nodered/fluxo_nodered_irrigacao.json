@@ -1,0 +1,17 @@
+[
+  {"id":"broker1","type":"mqtt-broker","name":"HiveMQ","broker":"broker.hivemq.com","port":"1883","clientid":"","autoConnect":true,"usetls":false,"protocolVersion":"4","keepalive":"60","cleansession":true,"autoUnsubscribe":true},
+  {"id":"tab1","type":"tab","label":"Irrigação","disabled":false,"info":""},
+  {"id":"uitab1","type":"ui_tab","name":"Irrigação","icon":"dashboard","order":1,"disabled":false,"hidden":false},
+  {"id":"uigrp1","type":"ui_group","name":"Controle Inteligente de Irrigação","tab":"uitab1","order":1,"disp":true,"width":"6","collapse":false},
+
+  {"id":"inUmidade","type":"mqtt in","z":"tab1","name":"Umidade","topic":"vinicius/irrigacao/umidade","qos":"0","datatype":"auto-detect","broker":"broker1","nl":false,"rap":true,"rh":0,"inputs":0,"x":120,"y":80,"wires":[["gauge1","chart1"]]},
+  {"id":"gauge1","type":"ui_gauge","z":"tab1","name":"","group":"uigrp1","order":1,"width":0,"height":0,"gtype":"gage","title":"Umidade do solo","label":"%","format":"{{value}}","min":0,"max":100,"colors":["#ca3838","#e6e600","#3ca832"],"seg1":"30","seg2":"60","diff":false,"className":"","x":380,"y":60,"wires":[]},
+  {"id":"chart1","type":"ui_chart","z":"tab1","name":"","group":"uigrp1","order":2,"width":0,"height":0,"label":"Histórico de umidade","chartType":"line","legend":"false","xformat":"HH:mm:ss","interpolate":"linear","nodata":"Aguardando dados...","dot":false,"ymin":"0","ymax":"100","removeOlder":"10","removeOlderPoints":"","removeOlderUnit":"60","cutout":0,"useOneColor":false,"useUTC":false,"colors":["#1f77b4","#aec7e8","#ff7f0e","#2ca02c","#98df8a","#d62728","#ff9896","#9467bd","#c5b0d5"],"outputs":1,"useDifferentColor":false,"className":"","x":400,"y":100,"wires":[[]]},
+
+  {"id":"inEstado","type":"mqtt in","z":"tab1","name":"Estado da bomba","topic":"vinicius/irrigacao/estado","qos":"0","datatype":"auto-detect","broker":"broker1","nl":false,"rap":true,"rh":0,"inputs":0,"x":140,"y":160,"wires":[["txtEstado"]]},
+  {"id":"txtEstado","type":"ui_text","z":"tab1","group":"uigrp1","order":3,"width":0,"height":0,"name":"","label":"Estado","format":"{{msg.payload}}","layout":"row-spread","className":"","x":390,"y":160,"wires":[]},
+
+  {"id":"swBomba","type":"ui_switch","z":"tab1","name":"","label":"Bomba (manual)","tooltip":"","group":"uigrp1","order":4,"width":0,"height":0,"passthru":false,"decouple":"false","topic":"topic","topicType":"msg","style":"","onvalue":"LIGAR","onvalueType":"str","onicon":"","oncolor":"","offvalue":"DESLIGAR","offvalueType":"str","officon":"","offcolor":"","animate":true,"className":"","x":130,"y":240,"wires":[["outComando"]]},
+  {"id":"btnAuto","type":"ui_button","z":"tab1","name":"","group":"uigrp1","order":5,"width":0,"height":0,"passthru":false,"label":"Voltar ao modo AUTO","tooltip":"","color":"","bgcolor":"","className":"","icon":"","payload":"AUTO","payloadType":"str","topic":"topic","topicType":"msg","x":150,"y":300,"wires":[["outComando"]]},
+  {"id":"outComando","type":"mqtt out","z":"tab1","name":"Comando","topic":"vinicius/irrigacao/comando","qos":"0","retain":"false","respTopic":"","contentType":"","userProps":"","correl":"","expiry":"","broker":"broker1","x":420,"y":270,"wires":[]}
+]
